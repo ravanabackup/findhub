@@ -1,79 +1,681 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090f1c">
+<meta name="theme-color" content="#080e0b">
 <title>Find Hub · Battery Dashboard</title>
+
 <style>
-:root{color-scheme:dark;--bg:#090f1c;--panel:#121d30;--line:#293851;--text:#eef4ff;--muted:#94a4bd;--green:#45df9a;--amber:#ffc66e;--red:#ff7188}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 50% -15%,#203a5e 0,transparent 68%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
-main{width:min(720px,calc(100% - 30px));margin:0 auto;padding:42px 0}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:#1c304c;display:grid;place-items:center;font-size:23px}h1{font-size:18px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:2px}
-.pill{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);white-space:nowrap}.pill.live{color:var(--green);border-color:#28634d;background:#10281f}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px}
-.card{border:1px solid var(--line);border-radius:25px;padding:27px;background:linear-gradient(145deg,#17243a,#101a2b);box-shadow:0 24px 80px #0005}
-.device{display:flex;align-items:center;gap:13px}.phone{height:54px;width:54px;border-radius:17px;background:#223752;display:grid;place-items:center;font-size:27px}.name{font-size:17px;font-weight:700}.desc{font-size:12px;color:var(--muted);margin-top:3px}
-.reading{display:flex;align-items:flex-end;gap:9px;margin:34px 0 17px}.number{font-size:clamp(68px,14vw,100px);font-weight:780;line-height:.9;letter-spacing:-6px}.unit{font-size:26px;color:var(--muted);padding-bottom:7px}
-.track{height:13px;border-radius:99px;background:#2b3b55;overflow:hidden}.fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .45s,background .3s}
-.statusrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:19px}.state{display:flex;align-items:center;gap:9px;font-weight:700}.stateicon{width:31px;height:31px;border-radius:10px;background:#123629;color:var(--green);display:grid;place-items:center}.updated{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.stat{border:1px solid var(--line);background:#0e192a;border-radius:16px;padding:15px}.label{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.value{font-size:15px;font-weight:700;margin-top:5px}
-.info{margin-top:17px;border:1px dashed #3a4b67;border-radius:15px;padding:14px;color:var(--muted);font-size:12px}.info strong{color:var(--text)}
-footer{text-align:center;color:#74849d;font-size:11px;margin-top:20px}
-@media(max-width:500px){main{padding-top:25px}.card{padding:20px}.pill{font-size:11px}}
+:root {
+  color-scheme: dark;
+  --bg: #080e0b;
+  --panel: #121a16;
+  --line: rgba(255,255,255,.10);
+  --text: #f1f7f3;
+  --muted: #89978e;
+  --green: #50e5a0;
+  --amber: #ffc66e;
+  --red: #ff7188;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -15%, #183b2a 0%, transparent 55%),
+    radial-gradient(ellipse at 100% 70%, #102219 0%, transparent 45%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  width: min(100%, 1000px);
+  margin: auto;
+  padding: 34px 40px;
+}
+
+/* HEADER */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 28px;
+  animation: slideDown .7s ease both;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  height: 44px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255,255,255,.045);
+  color: var(--green);
+  font-size: 22px;
+}
+
+h1 {
+  font-size: 17px;
+  font-weight: 750;
+  margin: 0;
+  letter-spacing: -.5px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 8px 13px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  background: rgba(255,255,255,.025);
+  transition: .3s;
+}
+
+.pill.live {
+  color: var(--green);
+  border-color: rgba(80,229,160,.35);
+  background: rgba(80,229,160,.08);
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 7px;
+  animation: pulse 1.8s infinite;
+}
+
+/* MAIN BATTERY PANEL */
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 39px;
+  background: linear-gradient(140deg,#18221c,#111814 75%);
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.4),
+    inset 0 1px rgba(255,255,255,.035);
+  animation: appear .9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: rgba(80,229,160,.07);
+  filter: blur(100px);
+  border-radius: 50%;
+  top: -180px;
+  left: 15%;
+  pointer-events: none;
+}
+
+.card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 27px 32px;
+}
+
+.device {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.phone {
+  height: 43px;
+  width: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(255,255,255,.07);
+  font-size: 22px;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.desc {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e1eae4;
+}
+
+.stateicon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--green);
+  background: rgba(80,229,160,.12);
+  font-size: 16px;
+}
+
+/* BATTERY DISPLAY */
+
+.battery-display {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,.04);
+  border-bottom: 1px solid rgba(255,255,255,.04);
+}
+
+.battery-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: linear-gradient(
+    120deg,
+    #43d995,
+    #57e7a4 55%,
+    #42d994
+  );
+  transition: width 1s cubic-bezier(.22,1,.36,1);
+  box-shadow: 12px 0 45px rgba(80,229,160,.16);
+}
+
+.battery-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255,255,255,.15) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: shine 5s ease-in-out infinite;
+}
+
+.battery-content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  padding: 30px 37px 38px;
+  pointer-events: none;
+}
+
+.percentage {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  color: #06160e;
+  line-height: .82;
+}
+
+.number {
+  font-size: clamp(105px, 19vw, 205px);
+  font-weight: 850;
+  letter-spacing: -12px;
+  transition: color .3s;
+  animation: numberIn 1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.unit {
+  font-size: clamp(32px, 6vw, 65px);
+  font-weight: 750;
+  color: rgba(255,255,255,.32);
+  padding-bottom: 8px;
+}
+
+.battery-label {
+  position: absolute;
+  left: 37px;
+  top: 30px;
+  color: #092218;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.battery-label small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: .65;
+  margin-top: 5px;
+}
+
+.scale {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4%;
+  pointer-events: none;
+}
+
+.scale span {
+  width: 1px;
+  height: 7px;
+  background: rgba(255,255,255,.3);
+}
+
+.scale span:nth-child(5n+1) {
+  height: 12px;
+}
+
+/* INFORMATION SECTION */
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  margin-top: 27px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  animation: slideUp .8s .2s both;
+}
+
+.stat {
+  padding: 21px 24px;
+  min-width: 0;
+}
+
+.stat:first-child {
+  padding-left: 0;
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--line);
+}
+
+.label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .9px;
+  text-transform: uppercase;
+}
+
+.value {
+  margin-top: 7px;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -.4px;
+  overflow-wrap: anywhere;
+}
+
+/* CONNECTION INFORMATION */
+
+.info {
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.025);
+  border-radius: 15px;
+  padding: 16px 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  transition: border-color .3s, background .3s;
+}
+
+.info strong {
+  color: var(--text);
+}
+
+footer {
+  text-align: center;
+  color: #69766e;
+  font-size: 11px;
+  margin-top: 23px;
+  letter-spacing: .2px;
+}
+
+/* ANIMATIONS */
+
+@keyframes pulse {
+  0%,100% { opacity: 1; box-shadow: 0 0 0 0 currentColor; }
+  50% { opacity: .6; box-shadow: 0 0 0 5px transparent; }
+}
+
+@keyframes shine {
+  0%,65% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes numberIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:650px) {
+  main {
+    padding: 24px 18px;
+  }
+
+  .card {
+    border-radius: 25px;
+  }
+
+  .card-top {
+    padding: 21px 20px;
+  }
+
+  .battery-display {
+    height: 300px;
+  }
+
+  .battery-content {
+    padding: 25px 20px 35px;
+  }
+
+  .battery-label {
+    left: 20px;
+    top: 22px;
+  }
+
+  .number {
+    letter-spacing: -7px;
+  }
+
+  .details {
+    grid-template-columns: 1fr;
+  }
+
+  .stat,
+  .stat:first-child {
+    padding: 16px 0;
+  }
+
+  .stat + .stat {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media(max-width:400px) {
+  main {
+    padding: 20px 13px;
+  }
+
+  h1 {
+    font-size: 15px;
+  }
+
+  .sub {
+    font-size: 10px;
+  }
+
+  .pill {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+
+  .battery-display {
+    height: 260px;
+  }
+
+  .number {
+    font-size: 100px;
+  }
+
+  .unit {
+    font-size: 34px;
+  }
+
+  .name {
+    font-size: 12px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <header>
- <div class="brand"><div class="logo">▣</div><div><h1>Phone Battery</h1><div class="sub">Google Find Hub monitor · Local dashboard</div></div></div>
- <div id="connection" class="pill"><span class="dot"></span>Waiting for sender</div>
+  <div class="brand">
+    <div class="logo">▣</div>
+    <div>
+      <h1>Phone Battery</h1>
+      <div class="sub">Google Find Hub monitor · Local dashboard</div>
+    </div>
+  </div>
+
+  <div id="connection" class="pill">
+    <span class="dot"></span>Waiting for sender
+  </div>
 </header>
+
 <section class="card">
- <div class="device"><div class="phone">📱</div><div><div class="name">My Android Phone</div><div class="desc">Battery information received from your Find Hub tab</div></div></div>
- <div class="reading"><div class="number" id="percent">--</div><div class="unit">%</div></div>
- <div class="track"><div class="fill" id="fill"></div></div>
- <div class="statusrow"><div class="state"><div class="stateicon" id="stateIcon">⌁</div><span id="state">Waiting for data</span></div><div class="updated" id="updated">No data received yet</div></div>
- <div class="grid">
-  <div class="stat"><div class="label">Battery level</div><div class="value" id="levelText">Not available</div></div>
-  <div class="stat"><div class="label">Data connection</div><div class="value" id="freshness">Waiting</div></div>
- </div>
- <div class="info" id="info"><strong>Getting started:</strong> Install Tampermonkey, enable access to file URLs, then install the companion userscript included with this download. Open this HTML file and Google Find Hub in the same browser.</div>
+
+  <div class="card-top">
+    <div class="device">
+      <div class="phone">📱</div>
+      <div>
+        <div class="name">My Android Phone</div>
+        <div class="desc">Battery information received from your Find Hub tab</div>
+      </div>
+    </div>
+
+    <div class="state">
+      <div class="stateicon" id="stateIcon">⌁</div>
+      <span id="state">Waiting for data</span>
+    </div>
+  </div>
+
+  <div class="battery-display">
+
+    <div class="battery-fill" id="fill"></div>
+
+    <div class="battery-label">
+      My Android Phone
+      <small>via your Find Hub tab</small>
+    </div>
+
+    <div class="battery-content">
+      <div class="percentage">
+        <div class="number" id="percent">--</div>
+        <div class="unit">%</div>
+      </div>
+    </div>
+
+    <div class="scale">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+
+  </div>
+
+  <div class="details">
+
+    <div class="stat">
+      <div class="label">Last reading</div>
+      <div class="value" id="updated">No data received yet</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">Battery level</div>
+      <div class="value" id="levelText">Not available</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">Data connection</div>
+      <div class="value" id="freshness">Waiting</div>
+    </div>
+
+  </div>
+
+  <div class="info" id="info">
+    <strong>Getting started:</strong>
+    Install Tampermonkey, enable access to file URLs,
+    then install the companion userscript included with
+    this download. Open this HTML file and Google Find Hub
+    in the same browser.
+  </div>
+
 </section>
-<footer>Local-only · No Firebase · No API token · No external server</footer>
+
+<footer>
+  Local-only · No Firebase · No API token · No external server
+</footer>
+
 </main>
+
 <script>
 const $ = id => document.getElementById(id);
+
 function show(data) {
- if (!data || typeof data.level !== "number") return;
- const level = Math.max(0, Math.min(100, Math.round(data.level)));
- $("percent").textContent = level;
- $("fill").style.width = level + "%";
- $("fill").style.background = level <= 15 ? "var(--red)" : level <= 30 ? "var(--amber)" : "var(--green)";
- $("levelText").textContent = level + "%";
- $("state").textContent = data.state || "Status unknown";
- $("stateIcon").textContent = data.state === "Charging" ? "⚡" : "⌁";
- $("updated").textContent = "Updated " + new Date(data.updatedAt || Date.now()).toLocaleTimeString();
- $("freshness").textContent = "Receiving";
- $("connection").className = "pill live";
- $("connection").innerHTML = '<span class="dot"></span>Connected';
- $("info").innerHTML = "<strong>Connected.</strong> This dashboard is receiving battery updates from your Find Hub tab. Keep both tabs open and the Find Hub sender active.";
+  if (!data || typeof data.level !== "number") return;
+
+  const level = Math.max(0, Math.min(100, Math.round(data.level)));
+
+  $("percent").textContent = level;
+
+  $("fill").style.width = level + "%";
+
+  const color =
+    level <= 15 ? "var(--red)" :
+    level <= 30 ? "var(--amber)" :
+    "var(--green)";
+
+  $("fill").style.background = color;
+
+  $("levelText").textContent = level + "%";
+
+  $("state").textContent = data.state || "Status unknown";
+
+  $("stateIcon").textContent =
+    data.state === "Charging" ? "⚡" : "⌁";
+
+  $("updated").textContent =
+    new Date(data.updatedAt || Date.now()).toLocaleTimeString();
+
+  $("freshness").textContent = "Receiving";
+
+  $("connection").className = "pill live";
+
+  $("connection").innerHTML =
+    '<span class="dot"></span>Connected';
+
+  $("info").innerHTML =
+    "<strong>Connected.</strong> This dashboard is receiving battery updates from your Find Hub tab. Keep both tabs open and the Find Hub sender active.";
 }
+
 function markStale() {
- $("connection").className = "pill";
- $("connection").innerHTML = '<span class="dot"></span>Waiting for sender';
- $("freshness").textContent = "No recent update";
+  $("connection").className = "pill";
+
+  $("connection").innerHTML =
+    '<span class="dot"></span>Waiting for sender';
+
+  $("freshness").textContent = "No recent update";
 }
-if (typeof GM_getValue === "function" && typeof GM_addValueChangeListener === "function") {
- const initial = GM_getValue("findhubBatteryStatus", null);
- if (initial) show(initial);
- GM_addValueChangeListener("findhubBatteryStatus", (_key, _old, value) => show(value));
+
+if (
+  typeof GM_getValue === "function" &&
+  typeof GM_addValueChangeListener === "function"
+) {
+  const initial = GM_getValue("findhubBatteryStatus", null);
+
+  if (initial) show(initial);
+
+  GM_addValueChangeListener(
+    "findhubBatteryStatus",
+    (_key, _old, value) => show(value)
+  );
+
 } else {
- $("info").innerHTML = "<strong>Bridge not active.</strong> The companion Tampermonkey script must be enabled on this local HTML file. See README.txt.";
+  $("info").innerHTML =
+    "<strong>Bridge not active.</strong> The companion Tampermonkey script must be enabled on this local HTML file. See README.txt.";
 }
+
 setInterval(() => {
- const data = typeof GM_getValue === "function" ? GM_getValue("findhubBatteryStatus", null) : null;
- if (!data || Date.now() - (data.timestamp || 0) > 90000) markStale();
+
+  const data =
+    typeof GM_getValue === "function"
+      ? GM_getValue("findhubBatteryStatus", null)
+      : null;
+
+  if (
+    !data ||
+    Date.now() - (data.timestamp || 0) > 90000
+  ) {
+    markStale();
+  }
+
 }, 5000);
+
 </script>
 </body>
 </html>
